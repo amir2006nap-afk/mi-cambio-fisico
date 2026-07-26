@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Élite - Cambio Físico</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --primary: #4CAF50;
+            --primary-hover: #45a049;
+            --text: #ffffff;
+            --text-muted: #aaaaaa;
+            --danger: #f44336;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 10px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        h1, h2, h3 {
+            text-align: center;
+            color: var(--primary);
+        }
+        .profile {
+            display: flex;
+            justify-content: space-between;
+            background-color: #2c2c2c;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+        /* Pestañas de días */
+        .tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+        .tab-btn {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: bold;
+        }
+        .tab-btn.active {
+            background-color: var(--primary);
+        }
+        /* Tareas */
+        .checklist-item {
+            background-color: #2c2c2c;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .checklist-item label {
+            font-size: 1.05em;
+            cursor: pointer;
+            width: 100%;
+        }
+        input[type="checkbox"] {
+            transform: scale(1.5);
+            cursor: pointer;
+        }
+        /* Comidas */
+        textarea {
+            width: 100%;
+            background-color: #2c2c2c;
+            color: white;
+            border: 1px solid #444;
+            padding: 15px;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 80px;
+            box-sizing: border-box;
+            font-family: inherit;
+            margin-top: 10px;
+        }
+        /* Botones de acción */
+        .btn-save {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .btn-save:hover { background-color: var(--primary-hover); }
+        
+        .btn-summary {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        /* Resumen Semanal */
+        #summary-section {
+            display: none;
+            background-color: #222;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .day-summary {
+            background-color: #2c2c2c;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .success-text { color: var(--primary); font-weight: bold;}
+        .danger-text { color: var(--danger); font-weight: bold;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚀 Mi Cambio Físico</h1>
+    
+    <div class="profile">
+        <div><strong>Edad:</strong> 19 años</div>
+        <div><strong>Peso:</strong> 180 lbs</div>
+        <div><strong>Meta:</strong> Definición</div>
+    </div>
+
+    <div class="tabs" id="day-tabs">
+        </div>
+
+    <div id="daily-view">
+        <h2 id="current-day-title">Día</h2>
+        
+        <div class="checklist-item">
+            <label for="yohimbina">💊 6:30 AM - Yohimbina + Agua</label>
+            <input type="checkbox" id="yohimbina" class="task">
+        </div>
+        <div class="checklist-item">
+            <label for="pesas">🏋️ 7:00 AM - Pesas (90 min)</label>
+            <input type="checkbox" id="pesas" class="task">
+        </div>
+        <div class="checklist-item">
+            <label for="cardio">🏃 8:30 AM - Caminadora (30 min)</label>
+            <input type="checkbox" id="cardio" class="task">
+        </div>
+        <div class="checklist-item">
+            <label for="batido">🥤 9:15 AM - Batido (ISO100 + Creatina)</label>
+            <input type="checkbox" id="batido" class="task">
+        </div>
+        <div class="checklist-item">
+            <label for="flexiones">💪 Flexiones cada 2 hrs completadas</label>
+            <input type="checkbox" id="flexiones" class="task">
+        </div>
+        <div class="checklist-item">
+            <label for="cuerda">🪢 Noche - Salto de Cuerda (10 min)</label>
+            <input type="checkbox" id="cuerda" class="task">
+        </div>
+
+        <h3>🍽️ Registro de Comidas</h3>
+        <textarea id="meal-log" placeholder="Ej: Almuerzo: 200g pollo, 1 taza arroz. Merienda: Atún y aguacate..."></textarea>
+
+        <button class="btn-save" onclick="saveCurrentDay()">💾 Guardar Día</button>
+        <button class="btn-summary" onclick="toggleSummary()">📊 Ver Resumen Semanal (Cierre)</button>
+    </div>
+
+    <div id="summary-section">
+        <h2>📊 Reporte Semanal</h2>
+        <div id="summary-content"></div>
+        <button class="btn-save" onclick="toggleSummary()">Volver al Día</button>
+        <button class="btn-save" style="background-color: var(--danger); margin-top: 10px;" onclick="resetWeek()">⚠️ Borrar Toda la Semana</button>
+    </div>
+</div>
+
+<script>
+    const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+    let currentDay = 'Lunes';
+    
+    // Nombres exactos de las tareas para el reporte
+    const taskNames = {
+        'yohimbina': 'Yohimbina + Agua',
+        'pesas': 'Pesas (90 min)',
+        'cardio': 'Caminadora (30 min)',
+        'batido': 'Batido (Proteína)',
+        'flexiones': 'Flexiones',
+        'cuerda': 'Salto de Cuerda'
+    };
+
+    // Inicializar la App
+    function initApp() {
+        const tabsContainer = document.getElementById('day-tabs');
+        days.forEach(day => {
+            const btn = document.createElement('button');
+            btn.className = `tab-btn ${day === currentDay ? 'active' : ''}`;
+            btn.innerText = day;
+            btn.onclick = () => selectDay(day);
+            tabsContainer.appendChild(btn);
+        });
+        loadDayData(currentDay);
+    }
+
+    // Cambiar de día
+    function selectDay(day) {
+        currentDay = day;
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.innerText === day) btn.classList.add('active');
+        });
+        loadDayData(day);
+    }
+
+    // Cargar datos del día desde LocalStorage
+    function loadDayData(day) {
+        document.getElementById('current-day-title').innerText = day;
+        let dayData = JSON.parse(localStorage.getItem(`fitnessData_${day}`)) || {
+            tasks: { yohimbina: false, pesas: false, cardio: false, batido: false, flexiones: false, cuerda: false },
+            meals: ""
+        };
+
+        // Marcar checkboxes
+        document.querySelectorAll('.task').forEach(box => {
+            box.checked = dayData.tasks[box.id] || false;
+        });
+        
+        // Llenar texto de comidas
+        document.getElementById('meal-log').value = dayData.meals || "";
+    }
+
+    // Guardar el día actual
+    function saveCurrentDay() {
+        let dayData = { tasks: {}, meals: "" };
+        
+        document.querySelectorAll('.task').forEach(box => {
+            dayData.tasks[box.id] = box.checked;
+        });
+        dayData.meals = document.getElementById('meal-log').value;
+
+        localStorage.setItem(`fitnessData_${currentDay}`, JSON.stringify(dayData));
+        
+        // Notificación tipo Push (Alerta)
+        alert(`✅ ¡Excelente trabajo! Datos del ${currentDay} guardados correctamente.`);
+    }
+
+    // Mostrar/Ocultar Resumen
+    function toggleSummary() {
+        const dailyView = document.getElementById('daily-view');
+        const summarySection = document.getElementById('summary-section');
+        
+        if (summarySection.style.display === 'block') {
+            summarySection.style.display = 'none';
+            dailyView.style.display = 'block';
+        } else {
+            generateSummary();
+            dailyView.style.display = 'none';
+            summarySection.style.display = 'block';
+        }
+    }
+
+    // Generar el Reporte de la Semana
+    function generateSummary() {
+        const content = document.getElementById('summary-content');
+        content.innerHTML = '';
+
+        days.forEach(day => {
+            let data = JSON.parse(localStorage.getItem(`fitnessData_${day}`));
+            if (!data) return; // Si no hay datos, saltar
+
+            let completed = [];
+            let missed = [];
+
+            for (let [taskId, isDone] of Object.entries(data.tasks)) {
+                if (isDone) completed.push(taskNames[taskId]);
+                else missed.push(taskNames[taskId]);
+            }
+
+            const dayDiv = document.createElement('div');
+            dayDiv.className = 'day-summary';
+            dayDiv.innerHTML = `
+                <h3 style="color:white; border-bottom:1px solid #444; padding-bottom:5px;">${day}</h3>
+                <p><span class="success-text">✅ Logrado:</span> ${completed.length > 0 ? completed.join(', ') : 'Ninguno'}</p>
+                <p><span class="danger-text">❌ Faltó:</span> ${missed.length > 0 ? missed.join(', ') : '¡Todo perfecto!'}</p>
+                <p style="color:#aaa;"><strong>🍽️ Comidas:</strong> <br>${data.meals ? data.meals.replace(/\n/g, '<br>') : 'Sin registro'}</p>
+            `;
+            content.appendChild(dayDiv);
+        });
+
+        if (content.innerHTML === '') {
+            content.innerHTML = '<p style="text-align:center;">Aún no hay datos registrados en la semana.</p>';
+        }
+    }
+
+    // Reiniciar toda la semana
+    function resetWeek() {
+        if(confirm("⚠️ ¿Estás seguro de que quieres borrar TODOS los datos de la semana? Esto no se puede deshacer.")) {
+            days.forEach(day => localStorage.removeItem(`fitnessData_${day}`));
+            loadDayData(currentDay);
+            toggleSummary();
+            alert("🧹 Semana reiniciada. ¡Listo para empezar de nuevo!");
+        }
+    }
+
+    // Iniciar
+    window.onload = initApp;
+</script>
+
+</body>
+</html>
